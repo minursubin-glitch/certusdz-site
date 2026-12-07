@@ -1,0 +1,76 @@
+.certus-service-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding-inline-start: 1.35rem;
+}
+.certus-service-list a, .certus-service-main p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #6b451b;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.certus-service {
+  margin: 0;
+  background: #f2f0eb;
+  color: #16212b;
+  font: 1rem/1.65 system-ui, sans-serif;
+}
+.certus-service-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  background: #0c1621;
+  color: #fff;
+  padding: .75rem max(1rem, calc((100% - 64rem) / 2));
+}
+.certus-service-brand, .certus-service-languages a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .6rem;
+  color: inherit;
+}
+.certus-service-brand { font-weight: 750; text-decoration: none; }
+.certus-service-languages { display: flex; flex-wrap: wrap; gap: .25rem .85rem; }
+.certus-service-languages [aria-current] { color: #f3d399; }
+.certus-service-main, .certus-service-footer {
+  width: min(46rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+.certus-service-main { padding-block: clamp(2rem, 7vw, 5rem) 2rem; }
+.certus-service-main h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  overflow-wrap: break-word;
+}
+.certus-service-lead { font-size: 1.2rem; }
+.certus-service-main section { margin-block-start: 2rem; }
+.certus-service-main h2 { line-height: 1.25; margin-block-end: .35rem; }
+.certus-service-main p { margin-block-start: 0; }
+.certus-service-cta {
+  display: inline-flex;
+  min-height: 44px;
+  box-sizing: border-box;
+  align-items: center;
+  padding: .5rem 1rem;
+  border-radius: .5rem;
+  color: #fff;
+  background: #172834;
+  font-weight: 700;
+  text-decoration: none;
+}
+.certus-service-footer { border-top: 1px solid #c3bdb2; padding-block: 1rem 2.5rem; }
+.certus-service-footer a { color: inherit; }
+.certus-service a:focus-visible { outline: 3px solid #a87820; outline-offset: 3px; }
+
+.site-header .langs .lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

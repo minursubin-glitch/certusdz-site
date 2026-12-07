@@ -5,3 +5,5 @@
 .contact-form .btn-dark{background:#17293b!important;color:#fff!important;border:1px solid #17293b!important}.contact-form #formStatus{color:#17293b!important;font-weight:650}.site-footer p{color:#cbd4de!important}.diagnostic-link{color:#5c4b2e}.hero .diagnostic-link{color:#e8d6b5}
 
 .mail-fallback[hidden]{display:none!important}
+
+@media(max-width:600px){.page-header nav a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:7px 8px}.page-header nav{gap:3px}}

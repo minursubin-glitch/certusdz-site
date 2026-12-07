@@ -8,7 +8,13 @@
     return document.getElementById(id)?.closest('[data-site-panel]')||panels[0];
   };
   function headerSize(){document.documentElement.style.setProperty('--site-header-h',document.querySelector('.site-header').getBoundingClientRect().height+'px');}
+  const nav=document.getElementById('nav');
+  const menu=document.getElementById('siteTabsToggle');
+  const menuLabels={ru:['Все разделы','Свернуть разделы'],en:['All sections','Close sections'],fr:['Toutes les rubriques','Fermer les rubriques'],ar:['جميع الأقسام','إغلاق الأقسام']};
+  function refreshMenu(){if(!menu)return;const opened=nav.classList.contains('open');menu.setAttribute('aria-expanded',String(opened));menu.setAttribute('aria-label',(menuLabels[document.documentElement.lang]||menuLabels.ru)[opened?1:0]);}
+  menu?.addEventListener('click',()=>{nav.classList.toggle('open');refreshMenu();headerSize();});
   function activate(panel,focusTab=false){
+    nav.classList.remove('open');refreshMenu();headerSize();
     panels.forEach(p=>p.hidden=p!==panel);
     tabs.forEach(t=>{const on=t.dataset.siteTab===panel.dataset.sitePanel;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;});
     const tab=tabs.find(t=>t.dataset.siteTab===panel.dataset.sitePanel);

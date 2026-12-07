@@ -15,7 +15,6 @@
   const fallback = document.createElement('a');
   fallback.className = 'btn btn-dark mail-fallback';
   fallback.id = 'mailFallback';
-  fallback.hidden = true;
   button.after(fallback);
   function prepareEmail() {
     const data = new FormData(form);
@@ -27,9 +26,13 @@
     fallback.href = 'mailto:info@certusdz.com?subject='+encodeURIComponent('CERTUS — project inquiry')+'&body='+encodeURIComponent(body);
     fallback.textContent = fallbackLabels[document.documentElement.lang] || fallbackLabels.ru;
   }
-  fallback.addEventListener('click',event=>{if(!form.reportValidity())event.preventDefault();else prepareEmail();});
-  form.addEventListener('input',()=>{if(!fallback.hidden)prepareEmail();});
-  document.querySelectorAll('[data-lang]').forEach(control=>control.addEventListener('click',()=>{if(!fallback.hidden)prepareEmail();}));
+  prepareEmail();
+  fallback.addEventListener('click', event => {
+    if (!form.reportValidity()) event.preventDefault();
+    else prepareEmail();
+  });
+  form.addEventListener('input', prepareEmail);
+  document.querySelectorAll('[data-lang]').forEach(control => control.addEventListener('click', prepareEmail));
   let sending = false;
   if (new URLSearchParams(location.search).get('sent') === '1') status.textContent = copy().success;
   form.addEventListener('submit', async event => {
@@ -37,7 +40,6 @@
     if (sending || !form.reportValidity()) return;
     const data = new FormData(form);
     if (String(data.get('_honey') || '').trim()) return;
-    fallback.hidden = true;
     sending = true;
     button.disabled = true;
     form.setAttribute('aria-busy', 'true');
@@ -62,10 +64,10 @@
       if (!response.ok || !(result.success === true || result.success === 'true')) throw new Error('Submission not accepted');
       status.textContent = copy().success;
       form.reset();
+      prepareEmail();
     } catch (_) {
       status.textContent = copy().error;
       prepareEmail();
-      fallback.hidden = false;
     } finally {
       clearTimeout(timeout);
       sending = false;
