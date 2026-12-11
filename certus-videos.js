@@ -8,7 +8,6 @@ if (originals) {
     for (const button of choices) {
       button.setAttribute('aria-pressed', String(button === choice));
     }
-    originals.poster = choice.dataset.clipPoster;
     originals.src = choice.dataset.clipSrc;
     title.textContent = choice.textContent;
   }
