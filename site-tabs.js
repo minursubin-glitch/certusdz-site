@@ -25,7 +25,7 @@
     const panel=panelForHash();activate(panel);
     if(scroll)requestAnimationFrame(()=>{
       let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{id='';}
-      const target=id&&document.getElementById(id);
+      const target=id ? document.getElementById(id.startsWith('ci-clip-') ? 'ci-videos' : id) : null;
       if(target?.closest('[data-site-panel]')===panel)target.scrollIntoView({block:'start',behavior:'auto'});
       else window.scrollTo({top:0,behavior:'auto'});
     });
